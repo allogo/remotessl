@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# RemoteSSL 启动脚本
+APP_DIR="$(dirname "$0")/.."
+RESOURCES_DIR="$APP_DIR/Contents/Resources"
+PYTHON_DIR="$RESOURCES_DIR/python"
+
+# 设置环境变量
+export PYTHONPATH="$RESOURCES_DIR:$PYTHONPATH"
+export PATH="$PYTHON_DIR/bin:$PATH"
+
+# 切换到资源目录
+cd "$RESOURCES_DIR"
+
+# 启动应用
+"$PYTHON_DIR/bin/python3" gui_agent.py
+
+# 如果 Python 不在预期位置，尝试系统 Python
+if [ $? -ne 0 ]; then
+    echo "尝试使用系统 Python..."
+    /usr/bin/python3 gui_agent.py
+fi

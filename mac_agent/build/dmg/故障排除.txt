@@ -1,0 +1,63 @@
+🛠️ RemoteSSL 系统兼容版故障排除指南
+
+❓ 应用无法启动？
+解决方案：
+1. 打开终端 (Applications > Utilities > Terminal)
+2. 运行: /usr/bin/python3 --version
+3. 确保版本为Python 3.7或更高
+4. 运行: /usr/bin/python3 -m pip install --user rumps requests
+5. 重新启动应用
+
+❓ 显示"Python环境未找到"？
+解决方案：
+1. 检查系统Python: /usr/bin/python3 --version
+2. 如果没有Python，请更新macOS到最新版本
+3. 或安装Homebrew: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+4. 然后安装Python: brew install python
+
+❓ 依赖安装失败？
+解决方案：
+1. 确保网络连接正常
+2. 尝试手动安装: /usr/bin/python3 -m pip install --user --upgrade pip
+3. 然后安装依赖: /usr/bin/python3 -m pip install --user rumps requests
+4. 检查安装: /usr/bin/python3 -c "import rumps, requests; print('依赖OK')"
+
+❓ 菜单栏图标不显示？
+解决方案：
+1. 检查系统偏好设置 > 通知 > RemoteSSL-System
+2. 允许通知和显示在菜单栏
+3. 重启应用
+4. 检查菜单栏是否太挤，尝试关闭其他应用
+
+❓ 无法连接到服务器？
+解决方案：
+1. 确保服务器正在运行 (http://localhost:9000)
+2. 检查防火墙设置
+3. 尝试重新启动服务器
+4. 检查网络连接
+
+❓ 生成凭据失败？
+解决方案：
+1. 检查网络连接
+2. 确认服务器地址正确
+3. 检查服务器状态
+4. 尝试重启应用和服务器
+
+📞 联系技术支持:
+如果以上方案都无法解决问题，请联系技术支持并提供：
+1. macOS版本
+2. Python版本 (/usr/bin/python3 --version)
+3. 错误信息截图
+4. 应用日志 (在终端中启动应用可看到详细日志)
+
+💡 预防措施:
+• 定期更新macOS到最新版本
+• 保持网络连接稳定
+• 不要删除或移动系统Python
+• 定期清理系统缓存
+
+🚀 获得最佳体验:
+• 使用有线网络连接
+• 关闭不必要的VPN软件
+• 确保足够的系统资源
+• 定期重启应用释放内存

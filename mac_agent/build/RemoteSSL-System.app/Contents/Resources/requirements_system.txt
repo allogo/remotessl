@@ -1,0 +1,20 @@
+# RemoteSSL 系统兼容版依赖
+
+## 核心依赖
+rumps>=0.3.0      # macOS菜单栏应用框架
+requests>=2.25.0  # HTTP客户端库
+
+## 安装方法
+# 使用系统Python安装 (推荐)
+/usr/bin/python3 -m pip install --user rumps requests
+
+# 或使用Homebrew Python
+pip3 install rumps requests
+
+## 版本要求
+- Python 3.7+
+- macOS 10.15+
+
+## 说明
+系统兼容版专为稳定性设计，只包含必要的核心依赖。
+应用启动时会自动检测并安装缺失的依赖。

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annic - 专业远程终端服务</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 2px solid white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: white;
+            color: #667eea;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .status {
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Annic</h1>
+        <p class="subtitle">专业的远程终端服务平台</p>
+        
+        <div class="status">
+            <h3>系统状态检查</h3>
+            <p id="status">正在检查服务状态...</p>
+        </div>
+        
+        <div>
+            <a href="init_db_simple.php" class="btn">初始化数据库</a>
+            <a href="test_api.html" class="btn">API测试</a>
+            <a href="register_test.html" class="btn">测试注册</a>
+            <a href="test.php" class="btn">系统测试</a>
+            <a href="index.php" class="btn">正式版首页</a>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>🛡️ 安全可靠</h3>
+                <p>端到端加密，保护您的数据安全</p>
+            </div>
+            <div class="feature">
+                <h3>⚡ 极速连接</h3>
+                <p>全球节点，低延迟访问</p>
+            </div>
+            <div class="feature">
+                <h3>📱 多平台</h3>
+                <p>支持Web、iOS、Android等平台</p>
+            </div>
+            <div class="feature">
+                <h3>🎨 美观界面</h3>
+                <p>现代化设计，使用舒适</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的状态检查
+        document.getElementById('status').innerHTML = '✅ 网站正常运行<br>📡 服务器: cmd.nukienx.com<br>🕒 ' + new Date().toLocaleString();
+    </script>
+</body>
+</html>

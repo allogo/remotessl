@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annic 登录 - 简版</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Annic</div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.php" class="nav-link">首页</a></li>
+                <li><a href="#features" class="nav-link">功能</a></li>
+                <li><a href="#pricing" class="nav-link">定价</a></li>
+                <li><a href="test.php" class="nav-link">系统测试</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <button onclick="showLogin()" class="btn btn-outline">登录</button>
+                <button onclick="showRegister()" class="btn btn-primary">注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>🚀 Annic 简化登录测试</h1>
+            <p>测试登录和注册功能的简化版本</p>
+            
+            <div class="hero-buttons">
+                <button onclick="showLogin()" class="btn btn-hero btn-white">立即登录</button>
+                <button onclick="showRegister()" class="btn btn-hero btn-glass">创建账户</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模态框容器 -->
+    <div id="modalContainer"></div>
+
+    <script>
+        // 简化的模态框功能
+        function showLogin() {
+            const modal = createModal('登录 Annic', `
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="邮箱地址" value="test@annic.com" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="密码" value="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">登录</button>
+                    <p class="form-footer">
+                        没有账号？<a href="#" onclick="showRegister()">立即注册</a>
+                    </p>
+                </form>
+            `);
+        }
+
+        function showRegister() {
+            const modal = createModal('注册 Annic', `
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <input type="text" id="registerFullName" placeholder="姓名" value="测试用户" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="registerUsername" placeholder="用户名" value="testuser3" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="registerEmail" placeholder="邮箱地址" value="test3@annic.com" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="registerPassword" placeholder="密码（至少6位）" value="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">注册</button>
+                    <p class="form-footer">
+                        已有账号？<a href="#" onclick="showLogin()">立即登录</a>
+                    </p>
+                </form>
+            `);
+        }
+
+        function createModal(title, content) {
+            // 移除现有模态框
+            const existing = document.querySelector('.modal-overlay');
+            if (existing) existing.remove();
+
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>${title}</h3>
+                        <button class="modal-close" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        ${content}
+                        <div id="messageArea"></div>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+
+            // 点击背景关闭
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            return modal;
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) modal.remove();
+        }
+
+        function showMessage(message, type = 'info') {
+            const messageArea = document.getElementById('messageArea');
+            if (messageArea) {
+                messageArea.innerHTML = `<div class="message ${type}">${message}</div>`;
+                setTimeout(() => {
+                    messageArea.innerHTML = '';
+                }, 3000);
+            }
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            showMessage('正在登录...', 'info');
+            
+            try {
+                const response = await fetch('api/auth.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'login',
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('登录成功！正在跳转...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.php';
+                    }, 1000);
+                } else {
+                    showMessage(data.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage(`登录失败: ${error.message}`, 'error');
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            const formData = {
+                action: 'register',
+                full_name: document.getElementById('registerFullName').value,
+                username: document.getElementById('registerUsername').value,
+                email: document.getElementById('registerEmail').value,
+                password: document.getElementById('registerPassword').value
+            };
+            
+            showMessage('正在注册...', 'info');
+            
+            try {
+                const response = await fetch('api/auth.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('注册成功！请使用新账户登录', 'success');
+                    setTimeout(() => {
+                        showLogin();
+                    }, 2000);
+                } else {
+                    showMessage(data.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('Register error:', error);
+                showMessage(`注册失败: ${error.message}`, 'error');
+            }
+        }
+    </script>
+</body>
+</html>
